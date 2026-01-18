@@ -1,0 +1,56 @@
+# MCP Gateway Configuration
+# Environment variables can be used with ${VAR_NAME} syntax
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  path: "gateway.duckdb"
+
+# Namespace to MCP server mappings
+namespaces:
+  # Example: filesystem MCP server
+  filesystem:
+    url: "http://localhost:3001/mcp"
+    description: "Filesystem operations (read, write, list)"
+    # allowed_tools: ["read_file", "list_directory"]  # Optional: restrict tools
+
+  # Example: web search MCP server
+  search:
+    url: "http://localhost:3002/mcp"
+    description: "Web search and browsing"
+
+  # Example: database MCP server
+  database:
+    url: "http://localhost:3003/mcp"
+    description: "Database queries and operations"
+
+# Authentication configuration
+auth:
+  enabled: true
+  api_keys:
+    # Format: api_key_value -> user configuration
+    "dev-key-12345":
+      user_id: "developer"
+      description: "Development API key"
+      # namespaces: []  # Empty = access to all namespaces
+
+    "prod-key-67890":
+      user_id: "production"
+      description: "Production API key"
+      namespaces:
+        - "filesystem"
+        - "database"
+
+    "search-only-key":
+      user_id: "search-user"
+      description: "Search-only access"
+      namespaces:
+        - "search"
+
+# Rate limiting configuration
+rate_limit:
+  enabled: true
+  requests_per_minute: 100
+  burst_size: 10

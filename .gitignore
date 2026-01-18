@@ -1,0 +1,49 @@
+# Binaries (in root only)
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/mcp-gateway
+/gateway
+
+# Build output
+dist/*
+!dist/.gitkeep
+
+# Database files
+*.duckdb
+*.duckdb.wal
+
+# Test output
+coverage.out
+coverage.html
+*.test
+*.prof
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.log
+
+# OS generated files
+Thumbs.db
+ehthumbs.db

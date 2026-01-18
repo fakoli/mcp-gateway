@@ -1,0 +1,5 @@
+# Invalid: namespace URL has wrong scheme
+namespaces:
+  bad-server:
+    url: "ftp://localhost:3000/mcp"
+    description: "Wrong URL scheme"

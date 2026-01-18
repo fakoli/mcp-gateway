@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "WebSearch",
+      "WebFetch(domain:www.moesif.com)",
+      "WebFetch(domain:aigateway.envoyproxy.io)",
+      "WebFetch(domain:ibm.github.io)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:composio.dev)",
+      "WebFetch(domain:docs.docker.com)",
+      "Bash(go mod init:*)",
+      "Bash(go get:*)",
+      "Bash(go build:*)",
+      "Bash(timeout:*)",
+      "Bash(curl:*)",
+      "Bash(pkill:*)",
+      "Bash(grep:*)",
+      "Bash(go test:*)",
+      "Bash(go tool cover:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

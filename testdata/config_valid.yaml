@@ -1,0 +1,43 @@
+# Valid configuration for testing
+server:
+  host: "127.0.0.1"
+  port: 9090
+
+database:
+  path: ":memory:"
+
+namespaces:
+  test-server:
+    url: "http://localhost:3001/mcp"
+    description: "Test MCP server"
+
+  restricted-server:
+    url: "http://localhost:3002/mcp"
+    description: "Restricted MCP server"
+    allowed_tools:
+      - "read_file"
+      - "list_directory"
+
+auth:
+  enabled: true
+  api_keys:
+    "test-key-123":
+      user_id: "test-user"
+      description: "Test API key"
+
+    "admin-key-456":
+      user_id: "admin"
+      description: "Admin API key"
+      namespaces:
+        - "*"
+
+    "limited-key-789":
+      user_id: "limited-user"
+      description: "Limited access key"
+      namespaces:
+        - "test-server"
+
+rate_limit:
+  enabled: true
+  requests_per_minute: 60
+  burst_size: 5

@@ -1,0 +1,10 @@
+# Invalid: no namespaces defined
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  path: "test.duckdb"
+
+auth:
+  enabled: false

@@ -1,0 +1,9 @@
+# Invalid: auth enabled but no API keys
+namespaces:
+  test:
+    url: "http://localhost:3000/mcp"
+    description: "Test server"
+
+auth:
+  enabled: true
+  api_keys: {}

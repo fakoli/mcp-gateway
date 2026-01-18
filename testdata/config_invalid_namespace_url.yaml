@@ -1,0 +1,9 @@
+# Invalid: namespace has empty URL
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+namespaces:
+  bad-server:
+    url: ""
+    description: "Missing URL"
